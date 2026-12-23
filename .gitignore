@@ -1,0 +1,21 @@
+# Private credentials (never commit)
+**/login_token.txt
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Local runtime & build logs
+*.log
+SmartNest Lite/Gateway/gateway_log*.txt
+SmartNest Lite/smartnest_app/build_log.txt
+SmartNest Lite/smartnest_app/setup_log.txt
+
+# Build & tool caches
+SmartNest Lite/smartnest_app/android/.kotlin/
+SmartNest Lite/smartnest_app/.github/modernize/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

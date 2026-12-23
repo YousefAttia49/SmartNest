@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "devices": {
+      "$device": {
+        ".read": "auth != null && auth.uid === 'BERCYyj6FjShqX9MAuvy324WbDn1'",
+        ".write": "auth != null && auth.uid === 'BERCYyj6FjShqX9MAuvy324WbDn1'",
+        "events": { ".indexOn": ["ts"] }
+      }
+    }
+  }
+}

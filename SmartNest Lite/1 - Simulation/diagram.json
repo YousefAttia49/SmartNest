@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "author": "SmartNest Lite Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -185,
+      "left": -20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": 250,
+      "left": -215,
+      "attrs": {
+        "temperature": "25"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 260,
+      "left": 20,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledLight",
+      "top": -150,
+      "left": 110,
+      "attrs": {
+        "color": "white",
+        "label": "Light"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledAlarm",
+      "top": -150,
+      "left": 170,
+      "attrs": {
+        "color": "red",
+        "label": "Alarm"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -60,
+      "left": 101,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -60,
+      "left": 161,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -165,
+      "left": 240,
+      "attrs": {
+        "volume": "0.3"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 60,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledFan",
+      "top": -40,
+      "left": 520,
+      "attrs": {
+        "color": "blue",
+        "label": "Fan"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 40,
+      "left": 511,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "pir1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pir1:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pir1:OUT",
+      "uno:2",
+      "green",
+      []
+    ],
+    [
+      "ntc1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "ntc1:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ntc1:OUT",
+      "uno:A0",
+      "orange",
+      []
+    ],
+    [
+      "lcd1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd1:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd1:SDA",
+      "uno:A4",
+      "blue",
+      []
+    ],
+    [
+      "lcd1:SCL",
+      "uno:A5",
+      "purple",
+      []
+    ],
+    [
+      "uno:13",
+      "r1:2",
+      "white",
+      []
+    ],
+    [
+      "r1:1",
+      "ledLight:A",
+      "white",
+      []
+    ],
+    [
+      "ledLight:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:12",
+      "r2:2",
+      "red",
+      []
+    ],
+    [
+      "r2:1",
+      "ledAlarm:A",
+      "red",
+      []
+    ],
+    [
+      "ledAlarm:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:8",
+      "bz1:2",
+      "gold",
+      []
+    ],
+    [
+      "bz1:1",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "relay1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "relay1:GND",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "relay1:IN",
+      "uno:7",
+      "cyan",
+      []
+    ],
+    [
+      "relay1:COM",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "relay1:NO",
+      "r3:1",
+      "blue",
+      []
+    ],
+    [
+      "r3:2",
+      "ledFan:A",
+      "blue",
+      []
+    ],
+    [
+      "ledFan:C",
+      "uno:GND.3",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
