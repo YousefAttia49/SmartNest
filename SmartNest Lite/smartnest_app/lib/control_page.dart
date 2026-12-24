@@ -24,7 +24,7 @@ class _ControlPageState extends State<ControlPage> {
   void initState() {
     super.initState();
     refresh();
-    timer = Timer.periodic(const Duration(seconds: 2), (_) => refresh());
+    timer = Timer.periodic(const Duration(seconds: 2), (_) => refresh());  // refresh the screen every 2 s
   }
 
   @override
@@ -37,7 +37,7 @@ class _ControlPageState extends State<ControlPage> {
     if (loading) return;
     loading = true;
     try {
-      final s = await widget.api.read('/state');
+      final s = await widget.api.read('/state');  // [LINK] read the live state from Firebase
       if (!mounted) return;
       setState(() {
         state = s;
@@ -61,7 +61,7 @@ class _ControlPageState extends State<ControlPage> {
       sentAt[key] = DateTime.now();
     });
     try {
-      await widget.api.command(key, value);
+      await widget.api.command(key, value);  // [LINK] save the command to Firebase
     } catch (_) {
       if (!mounted) return;
       setState(() => waiting.remove(key));

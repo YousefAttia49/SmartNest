@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
+import 'package:http/http.dart' as http;  // [LINK] library that talks to Firebase over HTTPS
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'config.dart';
@@ -27,15 +27,15 @@ class Api {
     return _refresh != null;
   }
 
-  Future<void> signIn(String email, String password) async {
-    final res = await _client.post(
+  Future<void> signIn(String email, String password) async {  // [LINK] sign in to Firebase
+    final res = await _client.post(  // [LINK] send email + password
       Uri.parse('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$apiKey'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode({'email': email, 'password': password, 'returnSecureToken': true}),
     ).timeout(const Duration(seconds: 10));
     if (res.statusCode != 200) throw ApiException('Wrong email or password');
     final data = jsonDecode(res.body) as Map<String, dynamic>;
-    await _store(data['idToken'], data['refreshToken'], data['expiresIn']);
+    await _store(data['idToken'], data['refreshToken'], data['expiresIn']);  // keep the token Firebase returned
   }
 
   Future<void> signOut() async {
@@ -54,7 +54,7 @@ class Api {
     await prefs.setString('refresh', refresh);
   }
 
-  Future<Uri> _uri(String path, [Map<String, String> query = const {}]) async {
+  Future<Uri> _uri(String path, [Map<String, String> query = const {}]) async {  // [LINK] builds the Firebase address for every request
     if (DateTime.now().isAfter(_expires)) {
       final res = await _client.post(
         Uri.parse('https://securetoken.googleapis.com/v1/token?key=$apiKey'),
@@ -64,25 +64,25 @@ class Api {
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       await _store(data['id_token'], data['refresh_token'], data['expires_in']);
     }
-    return Uri.parse('$databaseUrl/devices/$deviceId$path.json')
-        .replace(queryParameters: {...query, 'auth': _token!});
+    return Uri.parse('$databaseUrl/devices/$deviceId$path.json')  // [LINK] database address + device + path
+        .replace(queryParameters: {...query, 'auth': _token!});  // [LINK] add the token, proves we are signed in
   }
 
-  Future<Map<String, dynamic>> read(String path, [Map<String, String> query = const {}]) async {
-    final res = await _client.get(await _uri(path, query)).timeout(const Duration(seconds: 10));
+  Future<Map<String, dynamic>> read(String path, [Map<String, String> query = const {}]) async {  // [LINK] read data from the cloud
+    final res = await _client.get(await _uri(path, query)).timeout(const Duration(seconds: 10));  // [LINK] FIREBASE: GET = read
     if (res.statusCode != 200) throw ApiException('Cloud error ${res.statusCode}');
     final data = jsonDecode(res.body);
     return data is Map<String, dynamic> ? data : {};
   }
 
   /// Saves the new setting and logs the command, in one atomic write.
-  Future<void> command(String key, Object value) async {
+  Future<void> command(String key, Object value) async {  // [SAVE] called when a button is pressed
     final now = DateTime.now().millisecondsSinceEpoch;
-    final res = await _client.patch(
+    final res = await _client.patch(  // [SAVE] FIREBASE: PATCH = save to the cloud
       await _uri(''),
       body: jsonEncode({
-        'settings/$key': value,
-        'events/${now}_command': {'ts': now, 'type': 'command', 'device': key, 'value': value},
+        'settings/$key': value,  // [SAVE] the new setting, the gateway reads it
+        'events/${now}_command': {'ts': now, 'type': 'command', 'device': key, 'value': value},  // [SAVE] log the command
       }),
     ).timeout(const Duration(seconds: 10));
     if (res.statusCode != 200) throw ApiException('Command not sent (${res.statusCode})');

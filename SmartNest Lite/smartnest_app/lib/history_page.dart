@@ -35,8 +35,8 @@ class _HistoryPageState extends State<HistoryPage> {
     final start = DateTime(day.year, day.month, day.day);
     final end = DateTime(day.year, day.month, day.day + 1);
     try {
-      final r = await widget.api.read('/readings/${dayKey(wanted)}');
-      final e = await widget.api.read('/events', {
+      final r = await widget.api.read('/readings/${dayKey(wanted)}');  // [LINK] read the saved readings of the chosen day
+      final e = await widget.api.read('/events', {  // [LINK] read the log of the chosen day
         'orderBy': '"ts"',
         'startAt': '${start.millisecondsSinceEpoch}',
         'endAt': '${end.millisecondsSinceEpoch - 1}',

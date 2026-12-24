@@ -21,7 +21,7 @@ class _StatsPageState extends State<StatsPage> {
 
   Future<void> load() async {
     try {
-      final d = await widget.api.read('/daily');
+      final d = await widget.api.read('/daily');  // [LINK] read the daily totals from Firebase
       if (mounted) {
         setState(() {
           daily = d;
@@ -70,7 +70,7 @@ class _StatsPageState extends State<StatsPage> {
       sum += (r?['sum'] as num?) ?? 0;
       count += (r?['count'] as num?) ?? 0;
     }
-    return count == 0 ? null : sum / count;
+    return count == 0 ? null : sum / count;  // average temperature
   }
 
   Widget summary(List<Map<String, dynamic>?> rows) {
